@@ -1,0 +1,1443 @@
+{
+ "environment": {
+  "python": "3.12.3",
+  "scikit_learn": "1.9.1",
+  "numpy": "2.4.3",
+  "pandas": "3.0.1"
+ },
+ "data": {
+  "file_sha256": "233402a1472aea40ec5b605e38ee7f03c820985fdc1994d908f155ed5db64cb4",
+  "n_rows": 2999,
+  "class_counts": {
+   "1533": 404,
+   "3288": 451,
+   "4470": 806,
+   "5060": 534,
+   "6357": 372,
+   "8688": 432
+  }
+ },
+ "protocol": {
+  "outer_test_fraction": 0.2,
+  "cv_folds": 5,
+  "selection_metric": "mean validation accuracy",
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "bootstrap_resamples": 1000
+ },
+ "runs": [
+  {
+   "seed": 42,
+   "n_dev": 2399,
+   "n_test": 600,
+   "best_by_validation": "svm_all_fields_numeric",
+   "models": [
+    {
+     "name": "majority_class",
+     "params": {},
+     "cv": {
+      "train_acc": 0.26886203751954146,
+      "val_acc": 0.26886221294363255,
+      "val_acc_std": 0.0002509157699177843,
+      "val_macro_f1": 0.07063077953504451
+     },
+     "dev_fit_acc": 0.2688620258441017,
+     "test_acc": 0.2683333333333333,
+     "test_macro_f1": 0.07052124397722295,
+     "description": "Always predicts the most frequent chef",
+     "test_acc_ci95": [
+      0.23333333333333334,
+      0.305
+     ],
+     "test_macro_f1_ci95": [
+      0.06306306306306307,
+      0.07790549169859515
+     ]
+    },
+    {
+     "name": "svm_description_tfidf",
+     "params": {
+      "C": 1.0
+     },
+     "cv": {
+      "train_acc": 0.9979157981587632,
+      "val_acc": 0.7353122825330549,
+      "val_acc_std": 0.017877346087808083,
+      "val_macro_f1": 0.7214825171708663
+     },
+     "dev_fit_acc": 0.9974989578991247,
+     "test_acc": 0.76,
+     "test_macro_f1": 0.7520315446092233,
+     "description": "Course weak baseline: linear SVM on TF-IDF of the description",
+     "test_acc_ci95": [
+      0.7249583333333333,
+      0.7917083333333332
+     ],
+     "test_macro_f1_ci95": [
+      0.7136477800620309,
+      0.7846414125394592
+     ]
+    },
+    {
+     "name": "svm_all_fields_tfidf",
+     "params": {
+      "C": 1.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9199747738343772,
+      "val_acc_std": 0.011970772772543822,
+      "val_macro_f1": 0.9129732613946364
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.9383333333333334,
+     "test_macro_f1": 0.9345530066911282,
+     "description": "Course strong baseline: linear SVM on TF-IDF of all text fields",
+     "test_acc_ci95": [
+      0.9183333333333333,
+      0.9566666666666667
+     ],
+     "test_macro_f1_ci95": [
+      0.9119373124813099,
+      0.954585237654593
+     ]
+    },
+    {
+     "name": "svm_all_fields_numeric",
+     "params": {
+      "C": 10.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9220589770354906,
+      "val_acc_std": 0.013665450968608791,
+      "val_macro_f1": 0.9150961643493798
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.9283333333333333,
+     "test_macro_f1": 0.9237729169871285,
+     "description": "Linear SVM on TF-IDF of all text fields plus scaled numeric features",
+     "test_acc_ci95": [
+      0.9083333333333333,
+      0.9483333333333334
+     ],
+     "test_macro_f1_ci95": [
+      0.9015742942908271,
+      0.9447511201328781
+     ]
+    },
+    {
+     "name": "logreg_all_fields_tfidf",
+     "params": {
+      "C": 10.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9078879610299234,
+      "val_acc_std": 0.014996403721933336,
+      "val_macro_f1": 0.8999129233398009
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.925,
+     "test_macro_f1": 0.9208548314818489,
+     "description": "Logistic regression on TF-IDF of all text fields",
+     "test_acc_ci95": [
+      0.9033333333333333,
+      0.945
+     ],
+     "test_macro_f1_ci95": [
+      0.8981028095638134,
+      0.9415342698433051
+     ]
+    },
+    {
+     "name": "centroid_sims_logreg",
+     "params": {
+      "C": 1.0
+     },
+     "cv": {
+      "train_acc": 0.9682154876671879,
+      "val_acc": 0.8949617258176756,
+      "val_acc_std": 0.01971011067782553,
+      "val_macro_f1": 0.8851677429087342
+     },
+     "dev_fit_acc": 0.9641517298874531,
+     "test_acc": 0.8933333333333333,
+     "test_macro_f1": 0.8873341837656219,
+     "description": "Cross-fitted chef-centroid similarities + numeric, logistic regression",
+     "test_acc_ci95": [
+      0.8683333333333333,
+      0.9183333333333333
+     ],
+     "test_macro_f1_ci95": [
+      0.8619048714688564,
+      0.9120864117128837
+     ]
+    },
+    {
+     "name": "centroid_sims_decision_tree",
+     "params": {
+      "max_depth": 16
+     },
+     "cv": {
+      "train_acc": 0.8716137419663019,
+      "val_acc": 0.6944650313152401,
+      "val_acc_std": 0.024852980988866746,
+      "val_macro_f1": 0.6774577225935595
+     },
+     "dev_fit_acc": 0.8807836598582742,
+     "test_acc": 0.7016666666666667,
+     "test_macro_f1": 0.6884660787628388,
+     "description": "Cross-fitted centroid similarities + numeric, decision tree",
+     "test_acc_ci95": [
+      0.6633333333333333,
+      0.7383333333333333
+     ],
+     "test_macro_f1_ci95": [
+      0.6483013774392841,
+      0.7228381391264055
+     ]
+    },
+    {
+     "name": "centroid_sims_random_forest",
+     "params": {},
+     "cv": {
+      "train_acc": 0.9700921161195067,
+      "val_acc": 0.8324278009742517,
+      "val_acc_std": 0.009207123315566295,
+      "val_macro_f1": 0.8212536876692452
+     },
+     "dev_fit_acc": 0.9683201333889121,
+     "test_acc": 0.8233333333333334,
+     "test_macro_f1": 0.8133334655205647,
+     "description": "Cross-fitted centroid similarities + numeric, random forest",
+     "test_acc_ci95": [
+      0.7916666666666666,
+      0.8517083333333333
+     ],
+     "test_macro_f1_ci95": [
+      0.7789786297760677,
+      0.8425527425541945
+     ]
+    },
+    {
+     "name": "centroid_sims_gradient_boosting",
+     "params": {},
+     "cv": {
+      "train_acc": 0.9966651467778357,
+      "val_acc": 0.895374913013222,
+      "val_acc_std": 0.007680631166406985,
+      "val_macro_f1": 0.8881571669056093
+     },
+     "dev_fit_acc": 0.9949979157982493,
+     "test_acc": 0.8866666666666667,
+     "test_macro_f1": 0.8837099315777208,
+     "description": "Corrected version of the original pipeline: cross-fitted similarities + numeric, gradient boosting",
+     "test_acc_ci95": [
+      0.86,
+      0.9133333333333333
+     ],
+     "test_macro_f1_ci95": [
+      0.8557552569372048,
+      0.9090354215462538
+     ]
+    }
+   ],
+   "confusion_best": {
+    "labels": [
+     1533,
+     3288,
+     4470,
+     5060,
+     6357,
+     8688
+    ],
+    "matrix": [
+     [
+      67,
+      6,
+      1,
+      0,
+      1,
+      6
+     ],
+     [
+      3,
+      84,
+      0,
+      0,
+      0,
+      3
+     ],
+     [
+      4,
+      3,
+      151,
+      0,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      3,
+      102,
+      0,
+      2
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      72,
+      0
+     ],
+     [
+      2,
+      4,
+      0,
+      0,
+      0,
+      81
+     ]
+    ]
+   },
+   "best_vs_svm_baseline_acc_diff_ci95": [
+    -0.025000000000000022,
+    0.0050000000000000044
+   ]
+  },
+  {
+   "seed": 43,
+   "n_dev": 2399,
+   "n_test": 600,
+   "best_by_validation": "svm_all_fields_numeric",
+   "models": [
+    {
+     "name": "majority_class",
+     "params": {},
+     "cv": {
+      "train_acc": 0.26886203751954146,
+      "val_acc": 0.26886221294363255,
+      "val_acc_std": 0.0002509157699177843,
+      "val_macro_f1": 0.07063077953504451
+     },
+     "dev_fit_acc": 0.2688620258441017,
+     "test_acc": 0.2683333333333333,
+     "test_macro_f1": 0.07052124397722295,
+     "description": "Always predicts the most frequent chef",
+     "test_acc_ci95": [
+      0.23495833333333332,
+      0.30333333333333334
+     ],
+     "test_macro_f1_ci95": [
+      0.06341868183973447,
+      0.07757885763000853
+     ]
+    },
+    {
+     "name": "svm_description_tfidf",
+     "params": {
+      "C": 1.0
+     },
+     "cv": {
+      "train_acc": 0.9980199648254299,
+      "val_acc": 0.7261430062630481,
+      "val_acc_std": 0.023683632676418757,
+      "val_macro_f1": 0.7107566391232749
+     },
+     "dev_fit_acc": 0.9974989578991247,
+     "test_acc": 0.7466666666666667,
+     "test_macro_f1": 0.7390645553166219,
+     "description": "Course weak baseline: linear SVM on TF-IDF of the description",
+     "test_acc_ci95": [
+      0.715,
+      0.7816666666666666
+     ],
+     "test_macro_f1_ci95": [
+      0.7062170390841561,
+      0.7736442105981802
+     ]
+    },
+    {
+     "name": "svm_all_fields_tfidf",
+     "params": {
+      "C": 10.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9162195546276966,
+      "val_acc_std": 0.013095384691359806,
+      "val_macro_f1": 0.9075233182318623
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.9433333333333334,
+     "test_macro_f1": 0.9381968563943398,
+     "description": "Course strong baseline: linear SVM on TF-IDF of all text fields",
+     "test_acc_ci95": [
+      0.925,
+      0.9600416666666666
+     ],
+     "test_macro_f1_ci95": [
+      0.9173697308260352,
+      0.9572470565995927
+     ]
+    },
+    {
+     "name": "svm_all_fields_numeric",
+     "params": {
+      "C": 10.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9182994084899094,
+      "val_acc_std": 0.010247201487170175,
+      "val_macro_f1": 0.9101710802974203
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.9433333333333334,
+     "test_macro_f1": 0.9384669082203175,
+     "description": "Linear SVM on TF-IDF of all text fields plus scaled numeric features",
+     "test_acc_ci95": [
+      0.9233333333333333,
+      0.96
+     ],
+     "test_macro_f1_ci95": [
+      0.9154284492280672,
+      0.9569132029767414
+     ]
+    },
+    {
+     "name": "logreg_all_fields_tfidf",
+     "params": {
+      "C": 10.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9078801322199025,
+      "val_acc_std": 0.010644403587689073,
+      "val_macro_f1": 0.8997238482442433
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.9266666666666666,
+     "test_macro_f1": 0.9216384364479394,
+     "description": "Logistic regression on TF-IDF of all text fields",
+     "test_acc_ci95": [
+      0.905,
+      0.9467083333333333
+     ],
+     "test_macro_f1_ci95": [
+      0.8985483513477176,
+      0.9431030194233592
+     ]
+    },
+    {
+     "name": "centroid_sims_logreg",
+     "params": {
+      "C": 3.0
+     },
+     "cv": {
+      "train_acc": 0.9687370266631927,
+      "val_acc": 0.895785490605428,
+      "val_acc_std": 0.007303470568088551,
+      "val_macro_f1": 0.8865795653006948
+     },
+     "dev_fit_acc": 0.9637348895373072,
+     "test_acc": 0.905,
+     "test_macro_f1": 0.8969492568571237,
+     "description": "Cross-fitted chef-centroid similarities + numeric, logistic regression",
+     "test_acc_ci95": [
+      0.8816666666666667,
+      0.9283333333333333
+     ],
+     "test_macro_f1_ci95": [
+      0.8720957154169158,
+      0.9206208737287382
+     ]
+    },
+    {
+     "name": "centroid_sims_decision_tree",
+     "params": {
+      "max_depth": 16
+     },
+     "cv": {
+      "train_acc": 0.8666111364425916,
+      "val_acc": 0.690705462769659,
+      "val_acc_std": 0.006622252335088935,
+      "val_macro_f1": 0.6761631954520294
+     },
+     "dev_fit_acc": 0.8845352230095873,
+     "test_acc": 0.6933333333333334,
+     "test_macro_f1": 0.6773133618584019,
+     "description": "Cross-fitted centroid similarities + numeric, decision tree",
+     "test_acc_ci95": [
+      0.66,
+      0.73
+     ],
+     "test_macro_f1_ci95": [
+      0.640453875797638,
+      0.7140081219678965
+     ]
+    },
+    {
+     "name": "centroid_sims_random_forest",
+     "params": {},
+     "cv": {
+      "train_acc": 0.968320305714782,
+      "val_acc": 0.835768093249826,
+      "val_acc_std": 0.011103875160439286,
+      "val_macro_f1": 0.8253536484477533
+     },
+     "dev_fit_acc": 0.9699874947894956,
+     "test_acc": 0.83,
+     "test_macro_f1": 0.8185251230478277,
+     "description": "Cross-fitted centroid similarities + numeric, random forest",
+     "test_acc_ci95": [
+      0.7999583333333333,
+      0.86
+     ],
+     "test_macro_f1_ci95": [
+      0.7862031085015657,
+      0.8491036565801573
+     ]
+    },
+    {
+     "name": "centroid_sims_gradient_boosting",
+     "params": {},
+     "cv": {
+      "train_acc": 0.9963525924960918,
+      "val_acc": 0.8945415796798887,
+      "val_acc_std": 0.015544478208702167,
+      "val_macro_f1": 0.8890432562385427
+     },
+     "dev_fit_acc": 0.9974989578991247,
+     "test_acc": 0.895,
+     "test_macro_f1": 0.8899685376789231,
+     "description": "Corrected version of the original pipeline: cross-fitted similarities + numeric, gradient boosting",
+     "test_acc_ci95": [
+      0.8716666666666667,
+      0.9183333333333333
+     ],
+     "test_macro_f1_ci95": [
+      0.864545850107385,
+      0.9145826772120029
+     ]
+    }
+   ],
+   "confusion_best": {
+    "labels": [
+     1533,
+     3288,
+     4470,
+     5060,
+     6357,
+     8688
+    ],
+    "matrix": [
+     [
+      68,
+      3,
+      3,
+      1,
+      1,
+      5
+     ],
+     [
+      3,
+      84,
+      0,
+      0,
+      0,
+      3
+     ],
+     [
+      2,
+      0,
+      155,
+      3,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      106,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      71,
+      1
+     ],
+     [
+      3,
+      1,
+      1,
+      0,
+      0,
+      82
+     ]
+    ]
+   },
+   "best_vs_svm_baseline_acc_diff_ci95": [
+    -0.011666666666666714,
+    0.011666666666666606
+   ]
+  },
+  {
+   "seed": 44,
+   "n_dev": 2399,
+   "n_test": 600,
+   "best_by_validation": "svm_all_fields_tfidf",
+   "models": [
+    {
+     "name": "majority_class",
+     "params": {},
+     "cv": {
+      "train_acc": 0.26886203751954146,
+      "val_acc": 0.26886221294363255,
+      "val_acc_std": 0.0002509157699177843,
+      "val_macro_f1": 0.07063077953504451
+     },
+     "dev_fit_acc": 0.2688620258441017,
+     "test_acc": 0.2683333333333333,
+     "test_macro_f1": 0.07052124397722295,
+     "description": "Always predicts the most frequent chef",
+     "test_acc_ci95": [
+      0.23333333333333334,
+      0.30333333333333334
+     ],
+     "test_macro_f1_ci95": [
+      0.06306306306306307,
+      0.07757885763000853
+     ]
+    },
+    {
+     "name": "svm_description_tfidf",
+     "params": {
+      "C": 1.0
+     },
+     "cv": {
+      "train_acc": 0.9982285152857392,
+      "val_acc": 0.7478235908141964,
+      "val_acc_std": 0.01678943140444266,
+      "val_macro_f1": 0.7349310071402533
+     },
+     "dev_fit_acc": 0.9979157982492706,
+     "test_acc": 0.745,
+     "test_macro_f1": 0.7350369694444896,
+     "description": "Course weak baseline: linear SVM on TF-IDF of the description",
+     "test_acc_ci95": [
+      0.7116666666666667,
+      0.7783333333333333
+     ],
+     "test_macro_f1_ci95": [
+      0.6986491504909942,
+      0.7698165413401314
+     ]
+    },
+    {
+     "name": "svm_all_fields_tfidf",
+     "params": {
+      "C": 1.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.926635351426583,
+      "val_acc_std": 0.005405112810981218,
+      "val_macro_f1": 0.9197527671115904
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.9033333333333333,
+     "test_macro_f1": 0.8936307560725356,
+     "description": "Course strong baseline: linear SVM on TF-IDF of all text fields",
+     "test_acc_ci95": [
+      0.88,
+      0.9266666666666666
+     ],
+     "test_macro_f1_ci95": [
+      0.8662168271592176,
+      0.9171717710679105
+     ]
+    },
+    {
+     "name": "svm_all_fields_numeric",
+     "params": {
+      "C": 3.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9249695546276966,
+      "val_acc_std": 0.007206205540323814,
+      "val_macro_f1": 0.9183894836137956
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.8966666666666666,
+     "test_macro_f1": 0.88646548452986,
+     "description": "Linear SVM on TF-IDF of all text fields plus scaled numeric features",
+     "test_acc_ci95": [
+      0.8716666666666667,
+      0.9216666666666666
+     ],
+     "test_macro_f1_ci95": [
+      0.8580432907101104,
+      0.9114555771359973
+     ]
+    },
+    {
+     "name": "logreg_all_fields_tfidf",
+     "params": {
+      "C": 10.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9124625956854558,
+      "val_acc_std": 0.004190813842572168,
+      "val_macro_f1": 0.9054163574498049
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.8983333333333333,
+     "test_macro_f1": 0.8877021025847487,
+     "description": "Logistic regression on TF-IDF of all text fields",
+     "test_acc_ci95": [
+      0.875,
+      0.9216666666666666
+     ],
+     "test_macro_f1_ci95": [
+      0.8604676663176318,
+      0.912546799202664
+     ]
+    },
+    {
+     "name": "centroid_sims_logreg",
+     "params": {
+      "C": 1.0
+     },
+     "cv": {
+      "train_acc": 0.9730097598575649,
+      "val_acc": 0.896616214335421,
+      "val_acc_std": 0.013710722284749512,
+      "val_macro_f1": 0.8870067651182788
+     },
+     "dev_fit_acc": 0.9708211754897874,
+     "test_acc": 0.885,
+     "test_macro_f1": 0.8769022668247214,
+     "description": "Cross-fitted chef-centroid similarities + numeric, logistic regression",
+     "test_acc_ci95": [
+      0.86,
+      0.91
+     ],
+     "test_macro_f1_ci95": [
+      0.8494525276786762,
+      0.9031732772767077
+     ]
+    },
+    {
+     "name": "centroid_sims_decision_tree",
+     "params": {
+      "max_depth": 16
+     },
+     "cv": {
+      "train_acc": 0.8700514590932779,
+      "val_acc": 0.6856985038274183,
+      "val_acc_std": 0.014936277104872967,
+      "val_macro_f1": 0.6712519382641132
+     },
+     "dev_fit_acc": 0.8812005002084202,
+     "test_acc": 0.685,
+     "test_macro_f1": 0.6691951070576562,
+     "description": "Cross-fitted centroid similarities + numeric, decision tree",
+     "test_acc_ci95": [
+      0.6499583333333333,
+      0.7216666666666667
+     ],
+     "test_macro_f1_ci95": [
+      0.6291577193505439,
+      0.7054124920931577
+     ]
+    },
+    {
+     "name": "centroid_sims_random_forest",
+     "params": {},
+     "cv": {
+      "train_acc": 0.9708213370679172,
+      "val_acc": 0.8361717118997912,
+      "val_acc_std": 0.023969928521071774,
+      "val_macro_f1": 0.8254909441842784
+     },
+     "dev_fit_acc": 0.9708211754897874,
+     "test_acc": 0.8416666666666667,
+     "test_macro_f1": 0.8332868826775348,
+     "description": "Cross-fitted centroid similarities + numeric, random forest",
+     "test_acc_ci95": [
+      0.8116666666666666,
+      0.8683749999999999
+     ],
+     "test_macro_f1_ci95": [
+      0.8006715757834122,
+      0.8615732337666429
+     ]
+    },
+    {
+     "name": "centroid_sims_gradient_boosting",
+     "params": {},
+     "cv": {
+      "train_acc": 0.9974989143651207,
+      "val_acc": 0.8937012874043144,
+      "val_acc_std": 0.015351072332713451,
+      "val_macro_f1": 0.8877945857227644
+     },
+     "dev_fit_acc": 0.9949979157982493,
+     "test_acc": 0.9116666666666666,
+     "test_macro_f1": 0.9056383234843395,
+     "description": "Corrected version of the original pipeline: cross-fitted similarities + numeric, gradient boosting",
+     "test_acc_ci95": [
+      0.89,
+      0.9333333333333333
+     ],
+     "test_macro_f1_ci95": [
+      0.8814652269207146,
+      0.929456072226277
+     ]
+    }
+   ],
+   "confusion_best": {
+    "labels": [
+     1533,
+     3288,
+     4470,
+     5060,
+     6357,
+     8688
+    ],
+    "matrix": [
+     [
+      60,
+      8,
+      7,
+      0,
+      0,
+      6
+     ],
+     [
+      8,
+      74,
+      3,
+      1,
+      1,
+      3
+     ],
+     [
+      0,
+      1,
+      159,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      2,
+      102,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      1,
+      69,
+      0
+     ],
+     [
+      2,
+      4,
+      3,
+      0,
+      0,
+      78
+     ]
+    ]
+   }
+  },
+  {
+   "seed": 45,
+   "n_dev": 2399,
+   "n_test": 600,
+   "best_by_validation": "svm_all_fields_tfidf",
+   "models": [
+    {
+     "name": "majority_class",
+     "params": {},
+     "cv": {
+      "train_acc": 0.26886203751954146,
+      "val_acc": 0.26886221294363255,
+      "val_acc_std": 0.0002509157699177843,
+      "val_macro_f1": 0.07063077953504451
+     },
+     "dev_fit_acc": 0.2688620258441017,
+     "test_acc": 0.2683333333333333,
+     "test_macro_f1": 0.07052124397722295,
+     "description": "Always predicts the most frequent chef",
+     "test_acc_ci95": [
+      0.23666666666666666,
+      0.30666666666666664
+     ],
+     "test_macro_f1_ci95": [
+      0.0637915543575921,
+      0.0782312925170068
+     ]
+    },
+    {
+     "name": "svm_description_tfidf",
+     "params": {
+      "C": 1.0
+     },
+     "cv": {
+      "train_acc": 0.9988537324127149,
+      "val_acc": 0.7386430062630481,
+      "val_acc_std": 0.010207280077808934,
+      "val_macro_f1": 0.7254036928906141
+     },
+     "dev_fit_acc": 0.9987494789495623,
+     "test_acc": 0.7483333333333333,
+     "test_macro_f1": 0.7378493618673336,
+     "description": "Course weak baseline: linear SVM on TF-IDF of the description",
+     "test_acc_ci95": [
+      0.7133333333333334,
+      0.7816666666666666
+     ],
+     "test_macro_f1_ci95": [
+      0.7003440287172862,
+      0.7696627118913398
+     ]
+    },
+    {
+     "name": "svm_all_fields_tfidf",
+     "params": {
+      "C": 0.3
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9162134655532359,
+      "val_acc_std": 0.006346632163830735,
+      "val_macro_f1": 0.9085515402697677
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.935,
+     "test_macro_f1": 0.9285795814604141,
+     "description": "Course strong baseline: linear SVM on TF-IDF of all text fields",
+     "test_acc_ci95": [
+      0.915,
+      0.9533333333333334
+     ],
+     "test_macro_f1_ci95": [
+      0.9061415127522015,
+      0.9485848419890501
+     ]
+    },
+    {
+     "name": "svm_all_fields_numeric",
+     "params": {
+      "C": 1.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9149686847599166,
+      "val_acc_std": 0.0067574399325071475,
+      "val_macro_f1": 0.9087231974797347
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.9333333333333333,
+     "test_macro_f1": 0.9264784118747492,
+     "description": "Linear SVM on TF-IDF of all text fields plus scaled numeric features",
+     "test_acc_ci95": [
+      0.9116666666666666,
+      0.9533333333333334
+     ],
+     "test_macro_f1_ci95": [
+      0.9021752186352777,
+      0.9469190659922023
+     ]
+    },
+    {
+     "name": "logreg_all_fields_tfidf",
+     "params": {
+      "C": 10.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9099617258176756,
+      "val_acc_std": 0.002318433449159328,
+      "val_macro_f1": 0.9031588385234428
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.9333333333333333,
+     "test_macro_f1": 0.9269524862601367,
+     "description": "Logistic regression on TF-IDF of all text fields",
+     "test_acc_ci95": [
+      0.9116666666666666,
+      0.9516666666666667
+     ],
+     "test_macro_f1_ci95": [
+      0.9031346439450401,
+      0.9475205515160086
+     ]
+    },
+    {
+     "name": "centroid_sims_logreg",
+     "params": {
+      "C": 3.0
+     },
+     "cv": {
+      "train_acc": 0.9694668447107869,
+      "val_acc": 0.8916214335421015,
+      "val_acc_std": 0.010312469914300125,
+      "val_macro_f1": 0.8821581004737965
+     },
+     "dev_fit_acc": 0.9649854105877449,
+     "test_acc": 0.9083333333333333,
+     "test_macro_f1": 0.900256078917144,
+     "description": "Cross-fitted chef-centroid similarities + numeric, logistic regression",
+     "test_acc_ci95": [
+      0.885,
+      0.9283333333333333
+     ],
+     "test_macro_f1_ci95": [
+      0.874249075441632,
+      0.9223081971565169
+     ]
+    },
+    {
+     "name": "centroid_sims_decision_tree",
+     "params": {
+      "max_depth": 16
+     },
+     "cv": {
+      "train_acc": 0.8723421486885531,
+      "val_acc": 0.6890370563674322,
+      "val_acc_std": 0.020325929938490233,
+      "val_macro_f1": 0.6706988610028237
+     },
+     "dev_fit_acc": 0.8707794914547728,
+     "test_acc": 0.7433333333333333,
+     "test_macro_f1": 0.7298792507115978,
+     "description": "Cross-fitted centroid similarities + numeric, decision tree",
+     "test_acc_ci95": [
+      0.7083333333333334,
+      0.7750416666666666
+     ],
+     "test_macro_f1_ci95": [
+      0.6917972485752347,
+      0.7640302200407691
+     ]
+    },
+    {
+     "name": "centroid_sims_random_forest",
+     "params": {},
+     "cv": {
+      "train_acc": 0.9704046704012507,
+      "val_acc": 0.8240840292275575,
+      "val_acc_std": 0.02346493904659274,
+      "val_macro_f1": 0.8138588458115386
+     },
+     "dev_fit_acc": 0.9695706544393498,
+     "test_acc": 0.8633333333333333,
+     "test_macro_f1": 0.8554718454510771,
+     "description": "Cross-fitted centroid similarities + numeric, random forest",
+     "test_acc_ci95": [
+      0.835,
+      0.8883333333333333
+     ],
+     "test_macro_f1_ci95": [
+      0.8252309722573075,
+      0.8820620805762756
+     ]
+    },
+    {
+     "name": "centroid_sims_gradient_boosting",
+     "params": {},
+     "cv": {
+      "train_acc": 0.9958315963175265,
+      "val_acc": 0.8895320111343075,
+      "val_acc_std": 0.00842979436312439,
+      "val_macro_f1": 0.8810908530882839
+     },
+     "dev_fit_acc": 0.9945810754481034,
+     "test_acc": 0.895,
+     "test_macro_f1": 0.887328955686113,
+     "description": "Corrected version of the original pipeline: cross-fitted similarities + numeric, gradient boosting",
+     "test_acc_ci95": [
+      0.87,
+      0.92
+     ],
+     "test_macro_f1_ci95": [
+      0.8594122512826475,
+      0.914439454890138
+     ]
+    }
+   ],
+   "confusion_best": {
+    "labels": [
+     1533,
+     3288,
+     4470,
+     5060,
+     6357,
+     8688
+    ],
+    "matrix": [
+     [
+      68,
+      4,
+      4,
+      0,
+      1,
+      4
+     ],
+     [
+      5,
+      79,
+      2,
+      0,
+      2,
+      2
+     ],
+     [
+      1,
+      0,
+      158,
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      104,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      73,
+      1
+     ],
+     [
+      2,
+      4,
+      2,
+      0,
+      0,
+      79
+     ]
+    ]
+   }
+  },
+  {
+   "seed": 46,
+   "n_dev": 2399,
+   "n_test": 600,
+   "best_by_validation": "svm_all_fields_numeric",
+   "models": [
+    {
+     "name": "majority_class",
+     "params": {},
+     "cv": {
+      "train_acc": 0.26886203751954146,
+      "val_acc": 0.26886221294363255,
+      "val_acc_std": 0.0002509157699177843,
+      "val_macro_f1": 0.07063077953504451
+     },
+     "dev_fit_acc": 0.2688620258441017,
+     "test_acc": 0.2683333333333333,
+     "test_macro_f1": 0.07052124397722295,
+     "description": "Always predicts the most frequent chef",
+     "test_acc_ci95": [
+      0.23333333333333334,
+      0.30666666666666664
+     ],
+     "test_macro_f1_ci95": [
+      0.06306306306306307,
+      0.0782312925170068
+     ]
+    },
+    {
+     "name": "svm_description_tfidf",
+     "params": {
+      "C": 3.0
+     },
+     "cv": {
+      "train_acc": 0.9987494571825604,
+      "val_acc": 0.7365466249130133,
+      "val_acc_std": 0.021090864674774792,
+      "val_macro_f1": 0.7223932554136081
+     },
+     "dev_fit_acc": 0.9987494789495623,
+     "test_acc": 0.745,
+     "test_macro_f1": 0.7328537560268823,
+     "description": "Course weak baseline: linear SVM on TF-IDF of the description",
+     "test_acc_ci95": [
+      0.7083333333333334,
+      0.78
+     ],
+     "test_macro_f1_ci95": [
+      0.6946877135637589,
+      0.7673716106779482
+     ]
+    },
+    {
+     "name": "svm_all_fields_tfidf",
+     "params": {
+      "C": 3.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9158020180932498,
+      "val_acc_std": 0.013682883105563128,
+      "val_macro_f1": 0.9075441708660078
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.9333333333333333,
+     "test_macro_f1": 0.9263492479775574,
+     "description": "Course strong baseline: linear SVM on TF-IDF of all text fields",
+     "test_acc_ci95": [
+      0.9116666666666666,
+      0.955
+     ],
+     "test_macro_f1_ci95": [
+      0.9035617389248727,
+      0.9487113813751382
+     ]
+    },
+    {
+     "name": "svm_all_fields_numeric",
+     "params": {
+      "C": 1.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9183002783576896,
+      "val_acc_std": 0.009467978641679602,
+      "val_macro_f1": 0.9117183260720789
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.9266666666666666,
+     "test_macro_f1": 0.9195011337950029,
+     "description": "Linear SVM on TF-IDF of all text fields plus scaled numeric features",
+     "test_acc_ci95": [
+      0.905,
+      0.9466666666666667
+     ],
+     "test_macro_f1_ci95": [
+      0.8962053745267139,
+      0.9417315825468915
+     ]
+    },
+    {
+     "name": "logreg_all_fields_tfidf",
+     "params": {
+      "C": 10.0
+     },
+     "cv": {
+      "train_acc": 1.0,
+      "val_acc": 0.9091336116910229,
+      "val_acc_std": 0.009565002685178165,
+      "val_macro_f1": 0.9012585943067428
+     },
+     "dev_fit_acc": 1.0,
+     "test_acc": 0.925,
+     "test_macro_f1": 0.9192778319313311,
+     "description": "Logistic regression on TF-IDF of all text fields",
+     "test_acc_ci95": [
+      0.9016666666666666,
+      0.945
+     ],
+     "test_macro_f1_ci95": [
+      0.8943253441805092,
+      0.9405511047158757
+     ]
+    },
+    {
+     "name": "centroid_sims_logreg",
+     "params": {
+      "C": 1.0
+     },
+     "cv": {
+      "train_acc": 0.9707169532742748,
+      "val_acc": 0.8962099860821156,
+      "val_acc_std": 0.0106269158847289,
+      "val_macro_f1": 0.8860405118726865
+     },
+     "dev_fit_acc": 0.964568570237599,
+     "test_acc": 0.8733333333333333,
+     "test_macro_f1": 0.8650026352127282,
+     "description": "Cross-fitted chef-centroid similarities + numeric, logistic regression",
+     "test_acc_ci95": [
+      0.8433333333333334,
+      0.9
+     ],
+     "test_macro_f1_ci95": [
+      0.8343372255092362,
+      0.8911111861670963
+     ]
+    },
+    {
+     "name": "centroid_sims_decision_tree",
+     "params": {
+      "max_depth": 16
+     },
+     "cv": {
+      "train_acc": 0.8755734323432345,
+      "val_acc": 0.6973764787752261,
+      "val_acc_std": 0.017335944205505403,
+      "val_macro_f1": 0.6836134246929959
+     },
+     "dev_fit_acc": 0.8853689037098791,
+     "test_acc": 0.68,
+     "test_macro_f1": 0.6646555294066144,
+     "description": "Cross-fitted centroid similarities + numeric, decision tree",
+     "test_acc_ci95": [
+      0.6416666666666667,
+      0.7167499999999999
+     ],
+     "test_macro_f1_ci95": [
+      0.6245234651844388,
+      0.7008065810364328
+     ]
+    },
+    {
+     "name": "centroid_sims_random_forest",
+     "params": {},
+     "cv": {
+      "train_acc": 0.9696744180997048,
+      "val_acc": 0.838259394572025,
+      "val_acc_std": 0.015304047286576352,
+      "val_macro_f1": 0.8285015978829373
+     },
+     "dev_fit_acc": 0.9704043351396415,
+     "test_acc": 0.8083333333333333,
+     "test_macro_f1": 0.7977486294210475,
+     "description": "Cross-fitted centroid similarities + numeric, random forest",
+     "test_acc_ci95": [
+      0.775,
+      0.8383333333333334
+     ],
+     "test_macro_f1_ci95": [
+      0.7623413173407362,
+      0.8277595587602375
+     ]
+    },
+    {
+     "name": "centroid_sims_gradient_boosting",
+     "params": {},
+     "cv": {
+      "train_acc": 0.9961441505992704,
+      "val_acc": 0.8966144745998609,
+      "val_acc_std": 0.015160383178610022,
+      "val_macro_f1": 0.8888767018194372
+     },
+     "dev_fit_acc": 0.9949979157982493,
+     "test_acc": 0.8783333333333333,
+     "test_macro_f1": 0.8732695445861043,
+     "description": "Corrected version of the original pipeline: cross-fitted similarities + numeric, gradient boosting",
+     "test_acc_ci95": [
+      0.85,
+      0.9033333333333333
+     ],
+     "test_macro_f1_ci95": [
+      0.8435221936947859,
+      0.8984330023218953
+     ]
+    }
+   ],
+   "confusion_best": {
+    "labels": [
+     1533,
+     3288,
+     4470,
+     5060,
+     6357,
+     8688
+    ],
+    "matrix": [
+     [
+      63,
+      6,
+      3,
+      0,
+      0,
+      9
+     ],
+     [
+      2,
+      81,
+      3,
+      1,
+      0,
+      3
+     ],
+     [
+      1,
+      1,
+      157,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      1,
+      104,
+      0,
+      2
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      71,
+      0
+     ],
+     [
+      3,
+      3,
+      1,
+      0,
+      0,
+      80
+     ]
+    ]
+   },
+   "best_vs_svm_baseline_acc_diff_ci95": [
+    -0.021666666666666723,
+    0.00666666666666671
+   ]
+  }
+ ],
+ "negative_control_shuffled_labels": {
+  "chance_majority_rate": 0.2688620258441017,
+  "corrected_svm_all_fields_tfidf_shuffled_labels_val_acc": 0.18757654836464857,
+  "corrected_centroid_sims_gradient_boosting_shuffled_labels_val_acc": 0.21424930410577595,
+  "original_protocol_centroid_gradient_boosting_shuffled_labels_val_acc": 0.7778314196242171
+ }
+}
